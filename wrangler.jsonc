@@ -1,0 +1,11 @@
+// A Cloudflare beállítása ehhez az oldalhoz.
+// A kész oldal (a build után a dist mappa) statikus fájlként kerül ki, szerveroldali kód nélkül.
+// Ha ez a fájl hiányzik, a Cloudflare telepítője maga próbálja kitalálni a beállítást,
+// és az a telepítő frissülésével megváltozhat.
+{
+  "name": "fourseasons-klima",
+  "compatibility_date": "2026-06-21",
+  "assets": {
+    "directory": "./dist"
+  }
+}
