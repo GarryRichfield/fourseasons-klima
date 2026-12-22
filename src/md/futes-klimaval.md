@@ -31,7 +31,7 @@ Ez a leggyakoribb kérdés – és a leghonestabb válasz az, hogy *attól függ
 
 ## Mibe kerül egy fűtésre is alkalmas klíma?
 
-Az ár a választott készüléktől és a helyszíntől függ. A leggyorsabb, ha az **[árkalkulátorunkkal](#)** pár kattintással kiszámolja a teljes árat – a készülék árával és a telepítéssel együtt, rejtett költségek nélkül. A pontos összeget ingyenes helyszíni felmérés után, írásban rögzítjük.
+Az ár a választott készüléktől és a helyszíntől függ. A leggyorsabb, ha az **[árkalkulátorunkkal](#)** pár kattintással kiszámolja a teljes árat – a készülék árával és a telepítéssel együtt, rejtett költségek nélkül. A pontos összeget helyszíni felmérés után, írásban rögzítjük. A felmérés díja 10 000 Ft, megrendelés esetén levonjuk a telepítés árából.
 
 ## Mire figyeljen, hogy tényleg spóroljon?
 
@@ -49,4 +49,4 @@ Fontos, hogy itt pontosak legyünk: a **levegő-levegő split klíma önmagában
 
 Válassza ki a készüléket, állítsa „Fűtés” módba a kalkulátort, és másodpercek alatt megkapja a teljes árat – kötelezettség nélkül.
 
-**[Árkalkuláció indítása →](#)**  ·  **[Ingyenes helyszíni felmérést kérek →](#)**
+**[Árkalkuláció indítása →](#)**  ·  **[Helyszíni felmérést kérek →](#)**
