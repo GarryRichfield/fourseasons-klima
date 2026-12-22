@@ -17,6 +17,7 @@ export const USE_LABEL = { cool: 'Hűtés', heat: 'Fűtés', both: 'Hűtés és 
 
 export const DEFAULT = {
   area: 25, use: 'cool', unitId: null, pipe: 3, concrete: false, dekor: false, dekorLen: 3,
+  dripTray: false, alpine: false,
   band: 'all', allSizes: false,
 };
 
@@ -85,6 +86,8 @@ export function calc(state, { units, pricing, sizing }) {
   if (extraM) lines.push({ label: 'További csővezeték', sub: extraM + ' m × ' + ft(pricing.extraPipePerM), amount: extraM * pricing.extraPipePerM });
   if (s.concrete) lines.push({ label: 'Betonszerkezet', sub: 'keményebb fúrás', amount: pricing.concrete });
   if (s.dekor) lines.push({ label: 'Dekorcsatorna', sub: s.dekorLen + ' m × ' + ft(pricing.dekorPerM), amount: s.dekorLen * pricing.dekorPerM });
+  if (s.dripTray) lines.push({ label: 'Cseppvíztálca kiépítése', sub: 'téli kondenzációs víz elvezetése', amount: pricing.dripTray });
+  if (s.alpine) lines.push({ label: 'Ipari alpinista felár', sub: 'munkavégzés megközelíthetetlen helyen', amount: pricing.alpine });
   const total = lines.reduce((sum, l) => sum + l.amount, 0);
 
   const fitNote = sel.cls === reco ? ''

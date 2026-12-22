@@ -19,7 +19,7 @@ Ez a leggyakoribb kérdés – és a legőszintébb válasz az, hogy *attól fü
 ## Kinek éri meg leginkább?
 
 - **Jól szigetelt vagy új építésű otthonok**, ahol kevés hővel is komfortos a hőmérséklet.
-- **Elektromosan fűtő háztartások** – itt szinte azonnal megtérül.
+- **Elektromosan fűtő háztartások** – itt várható a legnagyobb megtakarítás.
 - **Napelemes otthonok** – a saját áram és a hatékony fűtés együtt verhetetlen.
 - **Tavaszi-őszi átmeneti időszak**, amikor még/már nem éri meg az egész fűtésrendszert beindítani – a klíma percek alatt befűti a használt helyiséget.
 - **Célzott fűtés egy-egy szobára** – gyerekszoba, hálószoba, dolgozószoba, vagy ahol sokat tartózkodnak.
