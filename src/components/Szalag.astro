@@ -1,0 +1,26 @@
+---
+// "Mérőszalag": a böngésző saját csúszkája egy megrajzolt skála fölött.
+const { id, min, max, majors, value, describedby } = Astro.props;
+const span = max - min;
+const ticks = [];
+for (let v = min; v <= max; v += 1) {
+  const major = majors.includes(v);
+  const minor = span > 30 ? v % 2 === 0 : true;
+  if (major || minor) ticks.push({ x: v - min, major });
+}
+const pct = (((value - min) / span) * 100).toFixed(2) + '%';
+---
+<div class="szalag-keret">
+  <div class="szalag-skala" aria-hidden="true">
+    <div class="szalag-toltes" data-toltes={id} style={`width: ${pct}`}></div>
+    <svg viewBox={`0 0 ${span} 10`} preserveAspectRatio="none" shape-rendering="crispEdges">
+      {ticks.map((t) => (
+        <line x1={t.x} x2={t.x} y1={t.major ? 4.2 : 7} y2="10" class={t.major ? 'fo' : 'al'} vector-effect="non-scaling-stroke"></line>
+      ))}
+    </svg>
+  </div>
+  <div class="szalag-szamok" aria-hidden="true">
+    {majors.map((v) => <span style={`left: ${(((v - min) / span) * 100).toFixed(3)}%`}>{v}</span>)}
+  </div>
+  <input class="szalag" id={id} type="range" min={min} max={max} step="1" value={value} aria-describedby={describedby} />
+</div>
