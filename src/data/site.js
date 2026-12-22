@@ -37,6 +37,8 @@ export const pricing = {
   extraPipePerM: 10000,   // minden további méter cső
   concrete: 10000,        // betonszerkezet pótdíja
   dekorPerM: 1400,        // dekorcsatorna, méterenként
+  dripTray: 35000,        // cseppvíztálca kiépítése (téli kondenzációs víz elvezetése)
+  alpine: 70000,          // ipari alpinista felár, megközelíthetetlen helyen való munkavégzésnél
   survey: 10000,          // helyszíni felmérés; megrendelés esetén levonva a telepítés árából
   bandLimits: [350000, 400000], // az árkeret-szűrő két határa, telepített árra
 };

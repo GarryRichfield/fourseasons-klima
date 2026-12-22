@@ -139,6 +139,14 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
             </div>
             <Szalag id="dekorhossz" min={1} max={20} majors={[1, 5, 10, 15, 20]} value={s.dekorLen} />
           </div>
+          <label class="pipa">
+            <input type="checkbox" id="csepptalca" />
+            <span><span class="pipa-cim">Cseppvíztálca kiépítése</span><span class="pipa-al">A téli kondenzációs víz elvezetésére, +&nbsp;{ft(pricing.dripTray)}.</span></span>
+          </label>
+          <label class="pipa">
+            <input type="checkbox" id="alpinista" />
+            <span><span class="pipa-cim">Ipari alpinista felár</span><span class="pipa-al">Megközelíthetetlen helyen való munkavégzés esetén, +&nbsp;{ft(pricing.alpine)}.</span></span>
+          </label>
         </div>
       </section>
 
@@ -239,12 +247,12 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
     <div class="rolam">
       <h2 class="cim">Aki kiszámolja, az is szereli fel</h2>
       <p class="rolam-szoveg">{business.owner} vagyok, egyéni vállalkozó. Lakásokba és családi házakba telepítek klímát Budapesten és Pest megyében. Egyedül dolgozom: a felméréstől az üzembe helyezésig mindent én végzek.</p>
-      <blockquote>„Egy jól megtervezett klíma nyáron csendben hűt, télen pedig olcsóbban fűthet, mint egy elavult fűtésrendszer. Spórolja meg a rezsiszámlán a telepítés árát.”</blockquote>
+      <blockquote>„Egy jól megtervezett klíma nyáron csendben hűt, télen pedig olcsóbban fűthet, mint egy elavult fűtésrendszer.”</blockquote>
     </div>
     <dl class="adatlap">
       <div><dt>Jogosultság</dt><dd>F-gáz képesítés és villanyszerelői jogosultság</dd></div>
       <div><dt>Tapasztalat</dt><dd>5 év a szakmában, több mint 200 telepített klíma</dd></div>
-      <div><dt>Garancia</dt><dd>5 év gyári garancia a készülékekre</dd></div>
+      <div><dt>Garancia</dt><dd>Gyártói garancia a gépre, a munkára pedig szerelői garancia</dd></div>
       <div><dt>Munkaterület</dt><dd>{business.serviceArea}</dd></div>
     </dl>
   </div>
@@ -278,7 +286,7 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
       <h3>Miért érdemes évente tisztíttatni?</h3>
       <ul>
         <li><strong>Egészségesebb levegő.</strong><span>A nedves, meleg belső tér kedvez a baktériumoknak és a penésznek, a klíma pedig ezt fújja szét a szobában.</span></li>
-        <li><strong>Megszűnik a dohos szag.</strong><span>A bekapcsoláskor érezhető szag oka szinte mindig a szennyezett párologtató és a pangó víz.</span></li>
+        <li><strong>Megszűnik a kellemetlen szag.</strong><span>A bekapcsoláskor érezhető szag oka szinte mindig a szennyezett párologtató és a pangó víz.</span></li>
         <li><strong>Alacsonyabb rezsi.</strong><span>Egy tiszta, karbantartott gép 10–15%-kal kevesebbet fogyaszt, és gyorsabban hűt-fűt.</span></li>
         <li><strong>Hosszabb élettartam.</strong><span>A lerakódás folyamatosan terheli a kompresszort; sok gyártónál a tisztítás a garancia feltétele is.</span></li>
       </ul>
@@ -308,7 +316,7 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
       </details>
       <details>
         <summary><span>Mitől térhet el a végleges ár a kalkulált ártól?</span><span class="jel" aria-hidden="true">+</span></summary>
-        <p>A kalkulátor a leggyakoribb tételekkel számol: készülék, telepítés, csőhossz, betonfal, dekorcsatorna. Ha a helyszínen ettől eltérő körülményt találok, azt a felméréskor megbeszéljük, és a végleges árat írásban rögzítem.</p>
+        <p>A kalkulátor a leggyakoribb tételekkel számol: készülék, telepítés, csőhossz, betonfal, dekorcsatorna, cseppvíztálca, ipari alpinista felár. Ha a helyszínen ettől eltérő körülményt találok, azt a felméréskor megbeszéljük, és a végleges árat írásban rögzítem.</p>
       </details>
       <details>
         <summary><span>Mekkora klíma kell a szobámba?</span><span class="jel" aria-hidden="true">+</span></summary>

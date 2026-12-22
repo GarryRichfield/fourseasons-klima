@@ -21,6 +21,8 @@ function initCalc() {
   const dekorLen = $('#dekorhossz');
   const concrete = $('#beton');
   const dekor = $('#dekor');
+  const dripTray = $('#csepptalca');
+  const alpine = $('#alpinista');
   const allSizes = $('#tobbi-meret');
   const useRadios = $$('input[name="hasznalat"]');
   const unitRadios = $$('input[name="keszulek"]');
@@ -44,6 +46,8 @@ function initCalc() {
     state.dekorLen = +dekorLen.value;
     state.concrete = concrete.checked;
     state.dekor = dekor.checked;
+    state.dripTray = dripTray.checked;
+    state.alpine = alpine.checked;
     state.allSizes = allSizes.checked;
     state.use = (useRadios.find((r) => r.checked) || {}).value || DEFAULT.use;
   }
@@ -133,6 +137,8 @@ function initCalc() {
   dekorLen.addEventListener('input', () => set({ dekorLen: +dekorLen.value }));
   concrete.addEventListener('change', () => set({ concrete: concrete.checked }));
   dekor.addEventListener('change', () => set({ dekor: dekor.checked }));
+  dripTray.addEventListener('change', () => set({ dripTray: dripTray.checked }));
+  alpine.addEventListener('change', () => set({ alpine: alpine.checked }));
   allSizes.addEventListener('change', () => set({ allSizes: allSizes.checked }));
   useRadios.forEach((r) => r.addEventListener('change', () => { if (r.checked) set({ use: r.value }); }));
   unitRadios.forEach((r) => r.addEventListener('change', () => { if (r.checked) set({ unitId: r.value }); }));
