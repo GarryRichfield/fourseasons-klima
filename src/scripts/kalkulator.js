@@ -29,6 +29,12 @@ function initCalc() {
   const sheet = $('#ajanlat');
   const bar = $('#mobil-sav');
   const fill = (id) => $(`[data-toltes="${id}"]`);
+  // Ha egy termékfotó nem töltődik be, a helye eltűnik; ha a látható sorok egyikében sincs fotó, a lista fejléce is igazodik.
+  const photos = $$('#lista .sor-kep');
+  const photoCheck = () => {
+    const seen = photos.filter((p) => !p.closest('.sor').hidden);
+    $('#lista').closest('.doboz').classList.toggle('kep-nelkul', seen.length === 0 || seen.every((p) => p.classList.contains('hibas')));
+  };
   const pct = (input) => (((+input.value - +input.min) / (+input.max - +input.min)) * 100).toFixed(2) + '%';
 
   // A böngésző újratöltéskor megőrizheti a mezők állását: abból indulunk, ami a képernyőn van.
@@ -98,6 +104,7 @@ function initCalc() {
       row.querySelector('.sor-megj').textContent = v.rowNote(u);
     });
     $('#lista-info').textContent = v.listInfo;
+    photoCheck();
 
     // 3. Milyen a helyszín?
     $('#cso-ki').textContent = state.pipe + NB + 'm';
@@ -132,6 +139,12 @@ function initCalc() {
   chips.forEach((b) => b.addEventListener('click', () => set({ band: b.dataset.band })));
 
   $('#kelt').textContent = 'Kelt: ' + new Date().toLocaleDateString('hu-HU');
+
+  photos.forEach((p) => {
+    const img = p.querySelector('img');
+    if (img.complete && img.naturalWidth === 0 && img.currentSrc) p.classList.add('hibas');
+    img.addEventListener('error', () => { p.classList.add('hibas'); photoCheck(); });
+  });
 
   window.addEventListener('resize', fitSheet);
   window.addEventListener('load', fitSheet);

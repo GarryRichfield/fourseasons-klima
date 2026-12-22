@@ -12,8 +12,8 @@ export const business = {
   name: 'Four Seasons Klíma',
   owner: 'Polyák Gergely',
   legalForm: 'egyéni vállalkozó',
-  phone: '+36 20 504 4161',
-  phoneHref: '+36205044161',
+  phone: '+36 30 239 1869',
+  phoneHref: '+36302391869',
   email: 'fourseasons.gergely@gmail.com',
   address: '1119 Budapest, Andor utca 21/c',
   taxNumber: '46338352-1-51',
@@ -56,21 +56,41 @@ export const sizing = [
 //   cool:  hűtőteljesítmény (kW)      heat: fűtőteljesítmény (kW)
 //   en:    energiaosztály, "hűtés / fűtés" formában
 //   price: a készülék ára forintban, telepítés nélkül
+//   img:   a termékfotó címe (elhagyható; kép nélkül a sor egyszerűen fotó nélkül jelenik meg)
 // A sorrend nem számít: az oldal ár szerint rendezi a listát.
+//
+// A fotók jelenleg a ceklima.hu webáruházból töltődnek be, ugyanonnan, ahonnan a régi oldalon.
+// Saját (vagy a forgalmazótól kapott) képhez: tegye a fájlt a public/keszulekek mappába,
+// és az "img" mezőbe írja be pl. ezt: '/keszulekek/syen-charm32.webp'
+const KEP = 'https://www.ceklima.hu/';
 export const units = [
-  { id: 'syen-charm32',   name: 'Syen Charm 3,2 kW',         cool: 3.2, heat: 3.4, en: 'A++ / A+',    price: 215913 },
-  { id: 'midea-xs26',     name: 'Midea Xtreme Save 2,6 kW',  cool: 2.6, heat: 2.8, en: 'A++ / A+',    price: 218150 },
-  { id: 'tcl-elite35',    name: 'TCL Elite 3,5 kW',          cool: 3.5, heat: 3.8, en: 'A++ / A+',    price: 220000 },
-  { id: 'midea-xs35',     name: 'Midea Xtreme Save 3,5 kW',  cool: 3.5, heat: 3.8, en: 'A++ / A+',    price: 228150 },
-  { id: 'polar-opt35',    name: 'Polar Optimum 3,5 kW',      cool: 3.5, heat: 3.8, en: 'A++ / A+',    price: 242000 },
-  { id: 'gree-cp27',      name: 'Gree Comfort Pro 2,7 kW',   cool: 2.7, heat: 3.0, en: 'A++ / A+',    price: 249800 },
-  { id: 'gree-cp35',      name: 'Gree Comfort Pro 3,5 kW',   cool: 3.5, heat: 3.8, en: 'A++ / A+',    price: 262900 },
-  { id: 'sinclair-sky32', name: 'Sinclair SKY-3 3,2 kW',     cool: 3.2, heat: 3.8, en: 'A++ / A+',    price: 273304 },
-  { id: 'midea-aep35',    name: 'Midea All Easy Pro 3,5 kW', cool: 3.5, heat: 3.8, en: 'A+++ / A+++', price: 276000 },
-  { id: 'tcl-elite5',     name: 'TCL Elite 5 kW',            cool: 5.0, heat: 5.4, en: 'A++ / A+',    price: 292100 },
-  { id: 'gree-cosmo35',   name: 'Gree Cosmo 3,5 kW',         cool: 3.5, heat: 3.8, en: 'A++ / A+',    price: 335661 },
-  { id: 'midea-xs53',     name: 'Midea Xtreme Save 5,3 kW',  cool: 5.3, heat: 5.6, en: 'A++ / A+',    price: 358150 },
-  { id: 'gree-cp53',      name: 'Gree Comfort Pro 5,3 kW',   cool: 5.3, heat: 5.6, en: 'A++ / A+',    price: 379800 },
+  { id: 'syen-charm32',   name: 'Syen Charm 3,2 kW',         cool: 3.2, heat: 3.4, en: 'A++ / A+',    price: 215913,
+    img: KEP + 'SYEN_CHARM_SOH12CH-E32DA1DI_SOH12CH-E32DA1DO_KLIMA_MONO_OLDALFALI_SZETT_32KW-i2655.webp' },
+  { id: 'midea-xs26',     name: 'Midea Xtreme Save 2,6 kW',  cool: 2.6, heat: 2.8, en: 'A++ / A+',    price: 218150,
+    img: KEP + 'MIDEA_XTREME_SAVE_MG2X-09-SP_MSAGAU-09HRFNX_MOX102-09HFN8_26_KW_MONO_OLDALFALI_KLIMA_SZETT-i3880.webp' },
+  { id: 'tcl-elite35',    name: 'TCL Elite 3,5 kW',          cool: 3.5, heat: 3.8, en: 'A++ / A+',    price: 220000,
+    img: KEP + 'TCL_ELITE_TAC-12CHSDXA73IFSH_TAC-12CHSDXA73IFSH_2_KLIMA_MONO_OLDALFALI_SZETT_CSEPPTALCA-i2180.webp' },
+  { id: 'midea-xs35',     name: 'Midea Xtreme Save 3,5 kW',  cool: 3.5, heat: 3.8, en: 'A++ / A+',    price: 228150,
+    img: KEP + 'MIDEA_XTREME_SAVE_MG2X-12-SP_MSAGBU-12HRFNX_MOX102-12HFN8_35_KW_KLIMA_MONO_OLDALFALI_SZETT-i1560.webp' },
+  { id: 'polar-opt35',    name: 'Polar Optimum 3,5 kW',      cool: 3.5, heat: 3.8, en: 'A++ / A+',    price: 242000,
+    img: KEP + 'POLAR_OPTIMUM_SIEH0035SDOB_SO1H0035SDOB_KLIMA_MONO_OLDAFALI_SZETT-i910.webp' },
+  { id: 'gree-cp27',      name: 'Gree Comfort Pro 2,7 kW',   cool: 2.7, heat: 3.0, en: 'A++ / A+',    price: 249800,
+    img: KEP + 'GREE_COMFORT_PRO_GWH09ACCXB-K6DNA1GI_GWH09ACCXB-K6DNA1GO_KLIMA_MONO_OLDALFALI_SZETT_27KW-i79377.webp' },
+  { id: 'gree-cp35',      name: 'Gree Comfort Pro 3,5 kW',   cool: 3.5, heat: 3.8, en: 'A++ / A+',    price: 262900,
+    img: KEP + 'GREE_COMFORT_PRO_GWH12ACCXD-K6DNA1DI_GWH12AWCXD-K6DNA1DO_KLIMA_MONO_OLDALFALI_SZETT_35KW-i79347.webp' },
+  { id: 'sinclair-sky32', name: 'Sinclair SKY-3 3,2 kW',     cool: 3.2, heat: 3.8, en: 'A++ / A+',    price: 273304,
+    img: KEP + 'SINCLAIR_SKY_3_12_SIM-12BS3I_-_SOM-12BS3O_MONO_OLFALI_SZETT_KOMPRESSZOR_ES_CSEPPTALCA_FUTES-i1910.webp' },
+  { id: 'midea-aep35',    name: 'Midea All Easy Pro 3,5 kW', cool: 3.5, heat: 3.8, en: 'A+++ / A+++', price: 276000,
+    img: KEP + 'MIDEA_ALL_EASY_PRO_MEX-12-SP_MSEPBU-12HRFN8_MOX330-12HFN8_35_KW_KLIMA_MONO_OLDALFALI_SZETT-i3780.webp' },
+  // A TCL Elite 5 kW-nak nincs saját fotója: a 3,5 kW-os képét használja.
+  { id: 'tcl-elite5',     name: 'TCL Elite 5 kW',            cool: 5.0, heat: 5.4, en: 'A++ / A+',    price: 292100,
+    img: KEP + 'TCL_ELITE_TAC-12CHSDXA73IFSH_TAC-12CHSDXA73IFSH_2_KLIMA_MONO_OLDALFALI_SZETT_CSEPPTALCA-i2180.webp' },
+  { id: 'gree-cosmo35',   name: 'Gree Cosmo 3,5 kW',         cool: 3.5, heat: 3.8, en: 'A++ / A+',    price: 335661,
+    img: KEP + 'GREE_COSMO_GWH12AWCXD-K6DNA4DI_-_GWH12AWCXD-K6DNA1DO_KLIMA_MONO_OLDALFALI_SZETT_35KW-i335.webp' },
+  { id: 'midea-xs53',     name: 'Midea Xtreme Save 5,3 kW',  cool: 5.3, heat: 5.6, en: 'A++ / A+',    price: 358150,
+    img: KEP + 'MIDEA_XTREME_SAVE_MG2X-18-SP_MSAGCU-18HRFNX_MOX301-18HFN8_53_KW_MONO_OLDALFALI_KLIMA_SZETT-i1575.webp' },
+  { id: 'gree-cp53',      name: 'Gree Comfort Pro 5,3 kW',   cool: 5.3, heat: 5.6, en: 'A++ / A+',    price: 379800,
+    img: KEP + 'GREE_COMFORT_PRO_GWH18ACDXF-K6DNA1DI_GWH18ACDXF-K6DNA1DO_KLIMA_MONO_OLDALFALI_SZETT_53_KW-i79407.webp' },
 ];
 
 // --- Szerviz árlista ---

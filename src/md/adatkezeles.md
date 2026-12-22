@@ -12,7 +12,7 @@
 | **Adószám** | 46338352-1-51 |
 | **Nyilvántartási szám** | 46338352 |
 | **E-mail** | fourseasons.gergely@gmail.com |
-| **Telefon** | 06-20-504-4161 |
+| **Telefon** | 06-30-239-1869 |
 | **Weboldal** | https://fourseasonsklima.hu |
 
 Az adatkezelő a fenti elérhetőségeken fogadja az adatkezeléssel kapcsolatos kérdéseket és kérelmeket.

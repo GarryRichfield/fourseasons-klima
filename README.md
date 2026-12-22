@@ -31,7 +31,9 @@ npm run build    # a kész oldal a dist mappába kerül
 ## Tudnivalók
 
 - Az űrlapokat a Web3Forms kézbesíti e-mailben. A kulcs a `src/data/site.js` fájlban van; nyilvános, nem titok.
-- A betűk (Sofia Sans és Sofia Sans Condensed, OFL licenc) a `src/fonts` mappából, saját tárhelyről töltődnek. Az oldal nem tölt be semmit más webhelyről, és nem használ sütiket.
+- A betűk (Sofia Sans és Sofia Sans Condensed, OFL licenc) a `src/fonts` mappából, saját tárhelyről töltődnek.
+- A termékfotók a ceklima.hu webáruházból töltődnek be, ugyanonnan, ahonnan a régi oldalon; a címük a `src/data/site.js` fájlban van. Ha egy fotó nem érhető el, a helye eltűnik, a lista működik tovább. Saját képhez a fájlt a `public/keszulekek` mappába kell tenni, és az `img` mezőt átírni.
+- Más külső webhelyről az oldal nem tölt be semmit, és maga nem használ sütiket.
 - `wrangler.jsonc`: a Cloudflare beállítása. Annyit rögzít, hogy a kész oldal a `dist` mappa.
 - `package-lock.json`: rögzíti a felhasznált csomagok pontos verzióját, hogy minden építés ugyanazt adja.
 - Az oldaltérkép (`/sitemap.xml`) a `src/pages/sitemap.xml.js` fájlból készül; új oldal felvételekor oda is be kell írni.

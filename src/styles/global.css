@@ -134,11 +134,15 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=radio]:foc
 .lf-nev{flex:1 1 170px;min-width:0}
 .lf-telj{display:flex;gap:12px;flex:none;width:170px}
 .lf-telj span{display:inline-flex;align-items:center;gap:6px;flex:1}
-.lf-ar{flex:none;width:92px;text-align:right}
-.lf-ossz{flex:none;width:112px;text-align:right}
+.lf-kep{flex:none;width:104px}
+.lf-ossz{flex:none;width:132px;text-align:right}
+.kep-nelkul .lf-kep{display:none}
 .sor{display:flex;flex-wrap:wrap;align-items:center;gap:2px 16px;padding:10px 20px;border-top:1px solid var(--vonal2);background:var(--papir);cursor:pointer}
 .sor.on{background:var(--tint)}
 .sor input{width:22px;height:22px;margin:0;flex:none;accent-color:var(--nyomat)}
+.sor-kep{flex:none;width:104px;height:78px;padding:4px;background:#FFFFFF;border:1px solid var(--vonal2);display:flex;align-items:center;justify-content:center}
+.sor-kep img{display:block;width:100%;height:100%;object-fit:contain}
+.sor-kep.hibas{display:none}
 .sor-nev{flex:1 1 170px;min-width:0;display:flex;flex-direction:column}
 .sor-cim{font-weight:700;line-height:1.3}
 .sor-al{font-size:14.5px;color:var(--halk);line-height:1.35}
@@ -148,8 +152,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=radio]:foc
 .telj-nap{font-weight:500}
 .calc[data-use="heat"] .telj-ho{font-weight:500}
 .calc[data-use="heat"] .telj-nap{font-weight:700}
-.sor-ar{display:flex;justify-content:flex-end;flex:none;width:92px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.sor-ossz{display:flex;flex-direction:column;align-items:flex-end;flex:none;width:112px;margin-left:auto;font-variant-numeric:tabular-nums}
+.sor-ossz{display:flex;flex-direction:column;align-items:flex-end;flex:none;width:132px;margin-left:auto;font-variant-numeric:tabular-nums}
+.sor-keszulek-ar{font-size:13.5px;color:var(--halk);line-height:1.3;white-space:nowrap}
 .sor-ossz-cim{display:none;font-size:13.5px;color:var(--halk);line-height:1.25}
 .sor-ossz-ar{font-family:var(--cond);font-weight:700;font-size:25px;line-height:1.05;white-space:nowrap}
 .tobbi{display:flex;align-items:center;gap:12px;min-height:67px;padding:10px 20px;border-top:1px solid var(--vonal);cursor:pointer}
@@ -328,7 +332,13 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=radio]:foc
   .fejlec-tel{gap:7px;min-height:44px;padding:6px 10px;font-size:18px}
   .jelmagyarazat{display:inline-flex}
   .lista-fej{display:none}
-  .sor-ar{display:none}
+  .sor{gap:2px 12px}
+  .sor-kep{width:92px;height:69px}
+  .sor-nev{flex-basis:100px}
+  .sor-telj{width:auto;gap:10px}
+  .sor-telj > span{flex:none}
+  .sor-ossz{width:auto}
+  .sor-keszulek-ar{display:none}
   .sor-ossz-cim{display:block}
   .mobil-sav{display:flex}
   .mobil-sav.rejt{display:none}
