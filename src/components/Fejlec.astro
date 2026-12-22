@@ -1,0 +1,18 @@
+---
+import Ikon from './Ikon.astro';
+import { business } from '../data/site.js';
+const telText = business.phone.replace(/ /g, '\u00a0');
+---
+<header class="fejlec">
+  <div class="wrap fejlec-sor">
+    <a class="fejlec-logo" href="/"><img src="/brand/logo-lockup.svg" alt="Four Seasons Klíma" width="259" height="58" /></a>
+    <nav class="fejlec-nav" aria-label="Fő navigáció">
+      <a href="/#calc">Árajánlat</a>
+      <a href="/#about">A kivitelező</a>
+      <a href="/#arak">Szerviz árak</a>
+      <a href="/#gyik">Kérdések</a>
+      <a href="/#contact">Kapcsolat</a>
+    </nav>
+    <a class="fejlec-tel" href={`tel:${business.phoneHref}`}><Ikon name="telefon" />{telText}</a>
+  </div>
+</header>

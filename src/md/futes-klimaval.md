@@ -4,11 +4,11 @@
 
 ## Hogyan fűt egyáltalán egy klíma?
 
-A klíma fűtéskor nem „elégeti” az áramot hővé, hanem a kinti levegőből „pumpálja be" a meleget az otthonába. Ezért rendkívül hatékony: **1 kWh elektromos energiából jellemzően 3–5 kWh hőt ad**, vagyis nagyjából négy-ötször hatékonyabb, mint egy hagyományos elektromos fűtőtest vagy radiátor. A mai készülékek **−25 °C külső hőmérsékletig** is megbízhatóan fűtenek, így a leghidegebb téli napokon sem hagyják cserben.
+A klíma fűtéskor nem „elégeti” az áramot hővé, hanem a kinti levegőből „pumpálja be" a meleget az otthonába. Ezért rendkívül hatékony: **1 kWh elektromos energiából jellemzően 3–5 kWh hőt ad**, vagyis nagyjából négy-ötször hatékonyabb, mint egy hagyományos elektromos fűtőtest vagy radiátor. A fűtésre tervezett készülékek típustól függően akár **−25 °C külső hőmérsékletig** is fűtenek, így a hideg téli napokon is használhatók.
 
 ## Mennyit spórol valójában?
 
-Ez a leggyakoribb kérdés – és a leghonestabb válasz az, hogy *attól függ, mihez hasonlítjuk.*
+Ez a leggyakoribb kérdés – és a legőszintébb válasz az, hogy *attól függ, mihez hasonlítjuk.*
 
 **Elektromos fűtéshez képest (konvektor, olajradiátor, fűtőpanel):** itt a megtakarítás egyértelmű és nagy. Mivel a klíma 4–5-ször hatékonyabb, a fűtésszámla töredékére csökkenhet.
 
@@ -31,7 +31,7 @@ Ez a leggyakoribb kérdés – és a leghonestabb válasz az, hogy *attól függ
 
 ## Mibe kerül egy fűtésre is alkalmas klíma?
 
-Az ár a választott készüléktől és a helyszíntől függ. A leggyorsabb, ha az **[árkalkulátorunkkal](#)** pár kattintással kiszámolja a teljes árat – a készülék árával és a telepítéssel együtt, rejtett költségek nélkül. A pontos összeget helyszíni felmérés után, írásban rögzítjük. A felmérés díja 10 000 Ft, megrendelés esetén levonjuk a telepítés árából.
+Az ár a választott készüléktől és a helyszíntől függ. A leggyorsabb, ha az **[árkalkulátorunkkal](/#calc)** pár kattintással kiszámolja a teljes árat – a készülék árával és a telepítéssel együtt, rejtett költségek nélkül. A pontos összeget helyszíni felmérés után, írásban rögzítjük. A felmérés díja 10 000 Ft, megrendelés esetén levonjuk a telepítés árából.
 
 ## Mire figyeljen, hogy tényleg spóroljon?
 
@@ -49,4 +49,4 @@ Fontos, hogy itt pontosak legyünk: a **levegő-levegő split klíma önmagában
 
 Válassza ki a készüléket, állítsa „Fűtés” módba a kalkulátort, és másodpercek alatt megkapja a teljes árat – kötelezettség nélkül.
 
-**[Árkalkuláció indítása →](#)**  ·  **[Helyszíni felmérést kérek →](#)**
+**[Árkalkuláció indítása](/#calc)**  ·  **[Helyszíni felmérést kérek](/#contact)**

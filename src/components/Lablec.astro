@@ -1,0 +1,27 @@
+---
+import { business } from '../data/site.js';
+const ev = new Date().getFullYear();
+---
+<footer class="lablec">
+  <div class="wrap lablec-sor">
+    <div class="lablec-ceg">
+      <img src="/brand/logo-lockup-dark.svg" alt="Four Seasons Klíma" width="259" height="58" loading="lazy" />
+      <p>Klímatelepítés, tisztítás és javítás Budapesten és Pest megyében.</p>
+    </div>
+    <div class="lablec-impresszum">
+      <h2>Impresszum</h2>
+      <p><strong>{business.owner} {business.legalForm}</strong><br />Székhely: {business.address}<br />Nyilvántartási szám: {business.registrationNumber}<br />Adószám: {business.taxNumber}</p>
+    </div>
+    <div class="lablec-hasznos">
+      <h2>Hasznos</h2>
+      <ul>
+        <li><a href="/adatkezeles/">Adatkezelési tájékoztató</a></li>
+        <li><a href="/futes-klimaval/">Fűtés klímával</a></li>
+        <li><a href="/#calc">Árajánlat számolása</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap">
+    <p class="lablec-alja">© {ev} Four Seasons Klíma. Az oldal nem használ sütiket.</p>
+  </div>
+</footer>

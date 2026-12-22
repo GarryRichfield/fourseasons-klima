@@ -41,7 +41,7 @@ Az adatokat az adatkezelő kezeli. A weboldal és az űrlap működéséhez az a
 
 - **Cloudflare, Inc.** — a weboldal tárhelye és kiszolgálása (Cloudflare Pages), illetve cookie-mentes látogatottság-mérés.
 - **Google Ireland Ltd. / Google LLC (Gmail)** — az űrlapon érkező megkeresések e-mailben ide futnak be és itt kerülnek tárolásra.
-- **Web3Forms** (az űrlap-továbbító szolgáltató) — az űrlap beküldött tartalmát továbbítja az adatkezelő e-mail címére. *(Megjegyzés: ha a véglegesítésnél Cloudflare-alapú továbbítást használunk, ezt a sort erre cseréljük.)*
+- **Web3Forms** (az űrlap-továbbító szolgáltató) — az űrlap beküldött tartalmát továbbítja az adatkezelő e-mail címére.
 
 Ezek a szolgáltatók a saját adatvédelmi szabályzatuk szerint járnak el. Egyes szolgáltatók szerverei az Európai Unión kívül is lehetnek; ilyenkor az adattovábbítás a megfelelő garanciák (pl. EU általános szerződési feltételek) mellett történik.
 

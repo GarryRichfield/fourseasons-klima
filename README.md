@@ -1,40 +1,37 @@
-# Four Seasons Klíma — weboldal (Astro)
+# Four Seasons Klíma – weboldal
 
-Statikus weboldal Polyák Gergely egyéni vállalkozó klímatelepítő vállalkozásához.
-Astro + Cloudflare Pages (ingyenes) + Web3Forms (űrlap e-mail) + Cloudflare Web Analytics (süti nélkül).
+A [fourseasonsklima.hu](https://fourseasonsklima.hu) forrása. Az oldalt az Astro építi statikus fájlokká, a Cloudflare szolgálja ki.
 
-## Mi van kész
-- **Főoldal** (`src/pages/index.astro`): bemutatkozás, klímák (13 készülék), **árkalkulátor** (készülék + helyiség → pontos előzetes ár; beton, extra cső és **külön hosszúságú dekorcsatorna** opcióval), Árak (szolgáltatások), kapcsolati űrlap.
-- **Adatkezelési tájékoztató** (`/adatkezeles`).
-- **Fűtés klímával** SEO-cikk (`/futes-klimaval`) — *vázlat, közzététel előtt ellenőrizendő.*
-- Fejléc/lábléc adatvezérelt komponensek (`src/components/`), az üzleti adatok egy helyen: `src/data/site.js`.
-- SEO: meta + Open Graph, LocalBusiness strukturált adat, `sitemap`, `robots.txt`, magyar nyelv.
-- Logó + favicon (`public/brand/`, `public/favicon.svg`).
+## Hol mit lehet átírni
 
-## Indítás a saját gépeden
-Node.js 18+ szükséges (https://nodejs.org), majd a projekt mappájában:
+| Mit | Hol |
+|---|---|
+| Árak, készülékek, a vállalkozás adatai | `src/data/site.js` (egy ár átírása egy szám átírása) |
+| A főoldal szövegei | `src/pages/index.astro` |
+| A „Fűtés klímával” cikk | `src/md/futes-klimaval.md` |
+| Az adatkezelési tájékoztató | `src/md/adatkezeles.md` |
+| Színek, betűk, elrendezés | `src/styles/global.css` |
+| A kalkulátor számítása | `src/scripts/szamitas.js` |
+
+Új készülék felvételéhez elég egy új sor a `src/data/site.js` készüléklistájában: a lista, a kalkulátor és az árkeret-szűrő magától követi.
+
+## Hogyan kerül ki egy módosítás
+
+1. A módosítás külön ágra kerül. A Cloudflare ebből próbaváltozatot épít, amely külön címen megnézhető.
+2. Amikor az ág a `main` ágba kerül, az élő oldal körülbelül fél percen belül frissül.
+
+## Futtatás saját gépen
+
 ```
-npm install
-npm run dev        # http://localhost:4321 — itt nézheted meg élőben
-npm run build      # éles build a /dist mappába
+npm ci
+npm run dev      # fejlesztői nézet
+npm run build    # a kész oldal a dist mappába kerül
 ```
-(Ezt a saját gépeden kell futtatni, internetkapcsolattal — a csomagokat onnan tölti le.)
 
-## ⚠️ Élesítés előtt 2 értéket be kell írni
-1. **Web3Forms kulcs** — regisztrálj a https://web3forms.com oldalon a `fourseasons.gergely@gmail.com` címmel, másold ki az "Access Key"-t,
-   és írd be a `src/pages/index.astro` fájlban a `YOUR_WEB3FORMS_ACCESS_KEY` helyére. Ezután az űrlap valódi e-mailt küld Neked.
-2. **Cloudflare Analytics token** — a Cloudflare → Web Analytics oldalon add hozzá a domaint, és a kapott token kerüljön a
-   `src/layouts/Layout.astro` fájlban a `YOUR_CLOUDFLARE_ANALYTICS_TOKEN` helyére (e nélkül is működik az oldal, csak statisztika nem lesz).
+## Tudnivalók
 
-Az adatkezelési tájékoztatóban (`src/md/adatkezeles.md`) töltsd ki a `[hónap]/[nap]` és a megőrzési idő helyőrzőket.
-
-## Élesítés (kb. 10–15 perc, együtt csináljuk)
-1. **GitHub:** hozz létre egy repót, és húzd be ide az egész `fourseasons-site` mappát (a github.com böngészőből, terminál nélkül).
-2. **Cloudflare Pages:** "Connect to Git" → válaszd a repót → keretrendszer: **Astro**, build parancs: `npm run build`, kimeneti mappa: `dist`.
-3. **Domain:** add hozzá a `fourseasonsklima.hu` egyéni domaint; a Forpsi DNS-be a pontos rekordokat megadom.
-4. **Analytics:** kapcsold be a Web Analyticsöt, a tokent írd be (lásd fent).
-
-## Hátralévő (élesítés után)
-- **Decap CMS** (önálló tartalomszerkesztés admin felületről) — ehhez egy GitHub OAuth-app + egy kis Cloudflare Worker kell; ez a következő lépés.
-- A kalkulátor készülék-listáját jelenleg a `src/pages/index.astro` script tartalmazza; CMS-szerkesztéshez érdemes a `src/data/site.js`-ből (units) betölteni.
-- A `Fűtés klímával` cikk állításainak átnézése; saját referenciafotók cseréje, ha lesznek.
+- Az űrlapokat a Web3Forms kézbesíti e-mailben. A kulcs a `src/data/site.js` fájlban van; nyilvános, nem titok.
+- A betűk (Sofia Sans és Sofia Sans Condensed, OFL licenc) a `src/fonts` mappából, saját tárhelyről töltődnek. Az oldal nem tölt be semmit más webhelyről, és nem használ sütiket.
+- `wrangler.jsonc`: a Cloudflare beállítása. Annyit rögzít, hogy a kész oldal a `dist` mappa.
+- `package-lock.json`: rögzíti a felhasznált csomagok pontos verzióját, hogy minden építés ugyanazt adja.
+- Az oldaltérkép (`/sitemap.xml`) a `src/pages/sitemap.xml.js` fájlból készül; új oldal felvételekor oda is be kell írni.
