@@ -2,14 +2,15 @@
 import '../styles/global.css';
 import Fejlec from '../components/Fejlec.astro';
 import Lablec from '../components/Lablec.astro';
-import { business } from '../data/site.js';
+import { business, pricing, service } from '../data/site.js';
+import { ft } from '../scripts/szamitas.js';
 // A címsorok betűtípusát előre kérjük, hogy a nagy cím ne ugorjon betöltéskor.
 import condLatin from '../fonts/sofia-sans-condensed-latin-wght-normal.woff2?url';
 import condLatinExt from '../fonts/sofia-sans-condensed-latin-ext-wght-normal.woff2?url';
 
 const {
-  title = 'Four Seasons Klíma – klímatelepítés Budapesten és Pest megyében',
-  description = 'Klímatelepítés, -tisztítás és -szerviz Budapesten és Pest megyében. Számoljon azonnali előzetes árat a kalkulátorral, majd kérjen helyszíni felmérést.',
+  title = 'Klímaszerelés és klímatisztítás Budapesten és Pest megyében – Four Seasons Klíma',
+  description = `Klímaszerelés ${ft(pricing.install)}-tól, klímatisztítás ${ft(service.cleaning)}, Budapesten és Pest megyében. Számolja ki az árat a kalkulátorral, és kérjen visszahívást.`,
 } = Astro.props;
 
 const canonical = business.url + Astro.url.pathname;

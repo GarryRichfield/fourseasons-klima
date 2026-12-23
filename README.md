@@ -6,7 +6,7 @@ A [fourseasonsklima.hu](https://fourseasonsklima.hu) forrása. Az oldalt az Astr
 
 | Mit | Hol |
 |---|---|
-| Árak, készülékek, a vállalkozás adatai | `src/data/site.js` (egy ár átírása egy szám átírása) |
+| Árak, készülékek, a telepítési alapdíj tartalma, a vállalkozás adatai | `src/data/site.js` (egy ár átírása egy szám átírása) |
 | A főoldal szövegei | `src/pages/index.astro` |
 | A „Fűtés klímával” cikk | `src/md/futes-klimaval.md` |
 | Az adatkezelési tájékoztató | `src/md/adatkezeles.md` |

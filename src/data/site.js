@@ -31,8 +31,11 @@ export const forms = {
 
 // --- Telepítési díjak (a kalkulátor ezekkel számol) ---
 export const pricing = {
-  install: 110000,        // alapdíj: teljes szerelés + 3 m csővezeték
+  install: 110000,        // telepítési alapdíj; ugyanennyi a vevő saját klímájának felszerelése is
+  installLarge: 20000,    // 5 kW-os készüléknél ennyivel több a telepítés
   includedPipe: 3,        // ennyi méter cső van benne az alapdíjban
+  // Mi van még benne az alapdíjban. Az árajánlat-lapon és a gyakori kérdéseknél jelenik meg.
+  includes: ['kültéri tartókonzol', 'faláttörés', 'kondenzvíz kivezetése', 'elektromos bekötés dugvillára'],
   maxPipe: 15,            // a csúszka eddig megy
   extraPipePerM: 10000,   // minden további méter cső
   concrete: 10000,        // betonszerkezet pótdíja

@@ -3,7 +3,7 @@ import Layout from '../layouts/Layout.astro';
 import Ikon from '../components/Ikon.astro';
 import Szalag from '../components/Szalag.astro';
 import { business, pricing, sizing, units, service, forms } from '../data/site.js';
-import { calc, summary, DEFAULT, ft, kw, kwc, energy, bandLabels, USE_LABEL } from '../scripts/szamitas.js';
+import { calc, summary, included, DEFAULT, ft, kw, kwc, energy, bandLabels, USE_LABEL } from '../scripts/szamitas.js';
 
 // Az oldal az alapállapottal épül fel (25 m², hűtés, a legolcsóbb illő készülék),
 // így JavaScript nélkül is teljes; a böngészőben a kalkulátor ugyanezt a számítást használja.
@@ -18,7 +18,7 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
 ---
 <Layout>
 <Fragment slot="head">
-  <noscript><style is:inline>#lista .sor[hidden]{display:flex !important}.tobbi,.keret-sor,.mobil-sav{display:none !important}</style></noscript>
+  <noscript><style is:inline>#lista .sor[hidden]{display:flex !important}.tobbi,.keret-sor,.sajat-sor,.mobil-sav{display:none !important}</style></noscript>
 </Fragment>
 <main id="top">
 
@@ -66,50 +66,65 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
       <section id="units" class="lepes" aria-labelledby="l2">
         <div class="lepes-fej"><span class="lepes-szam" aria-hidden="true">2</span><h2 id="l2">Melyik készülék legyen?</h2></div>
         <div class="doboz">
-          <div class="keret-sor">
-            <span id="keret">Mennyit szánna rá telepítéssel együtt?</span>
-            <div class="chipek" role="group" aria-labelledby="keret">
-              {['all', 'low', 'mid', 'high'].map((id) => (
-                <button type="button" class="chip" data-band={id} aria-pressed={v.band === id ? 'true' : 'false'} disabled={!v.counts[id]}>{savok[id]}</button>
+          <label class="sajat-sor">
+            <input type="checkbox" id="sajat" />
+            <span><span class="pipa-cim">Már van klímám, csak a szerelés kell</span><span class="pipa-al">A szerelés {ft(pricing.install)}, 5&nbsp;kW-os gépnél {ft(pricing.install + pricing.installLarge)}.</span></span>
+          </label>
+          <div class="sajat-blokk" id="sajat-blokk" hidden>
+            <fieldset class="hasznalat">
+              <legend>Mekkora a klímája?</legend>
+              <div class="hasznalat-sor">
+                <label class="valaszt on"><input type="radio" name="sajat-meret" value="kis" checked /><span>3,5&nbsp;kW-ig</span></label>
+                <label class="valaszt"><input type="radio" name="sajat-meret" value="nagy" /><span>5&nbsp;kW-os</span></label>
+              </div>
+            </fieldset>
+          </div>
+          <div id="lista-blokk">
+            <div class="keret-sor">
+              <span id="keret">Mennyit szánna rá telepítéssel együtt?</span>
+              <div class="chipek" role="group" aria-labelledby="keret">
+                {['all', 'low', 'mid', 'high'].map((id) => (
+                  <button type="button" class="chip" data-band={id} aria-pressed={v.band === id ? 'true' : 'false'} disabled={!v.counts[id]}>{savok[id]}</button>
+                ))}
+              </div>
+            </div>
+            <div class="lista-info">
+              <span id="lista-info">{v.listInfo}</span>
+              <span class="jelmagyarazat"><Ikon name="ho" />hűtés</span>
+              <span class="jelmagyarazat"><Ikon name="nap" />fűtés</span>
+            </div>
+            <div class="lista-fej" aria-hidden="true">
+              <span class="lf-radio"></span>
+              <span class="lf-kep"></span>
+              <span class="lf-nev">Készülék</span>
+              <span class="lf-telj"><span><Ikon name="ho" />hűtés</span><span><Ikon name="nap" />fűtés</span></span>
+              <span class="lf-ossz">telepítve</span>
+            </div>
+            <div id="lista" role="radiogroup" aria-labelledby="l2">
+              {v.all.map((u) => (
+                <label class:list={['sor', { on: u.id === v.sel.id }]} data-id={u.id} hidden={!v.visibleIds.includes(u.id)}>
+                  <input type="radio" name="keszulek" value={u.id} checked={u.id === v.sel.id} />
+                  {u.img && (
+                    <span class="sor-kep"><img src={u.img} alt="" width="104" height="78" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('hibas')" /></span>
+                  )}
+                  <span class="sor-nev">
+                    <span class="sor-cim">{u.name}</span>
+                    <span class="sor-al">{energy(u.en)}<span class="sor-megj"></span></span>
+                  </span>
+                  <span class="sor-telj">
+                    <span class="telj-ho"><Ikon name="ho" label="hűtés" />{kw(u.cool)}</span>
+                    <span class="telj-nap"><Ikon name="nap" label="fűtés" />{kw(u.heat)}</span>
+                  </span>
+                  <span class="sor-ossz">
+                    <span class="sor-ossz-cim">telepítve</span>
+                    <span class="sor-ossz-ar">{ft(u.total)}</span>
+                    <span class="sor-keszulek-ar">készülék {ft(u.price)}</span>
+                  </span>
+                </label>
               ))}
             </div>
+            <label class="tobbi"><input type="checkbox" id="tobbi-meret" /><span>Mutassa a többi méretet is</span></label>
           </div>
-          <div class="lista-info">
-            <span id="lista-info">{v.listInfo}</span>
-            <span class="jelmagyarazat"><Ikon name="ho" />hűtés</span>
-            <span class="jelmagyarazat"><Ikon name="nap" />fűtés</span>
-          </div>
-          <div class="lista-fej" aria-hidden="true">
-            <span class="lf-radio"></span>
-            <span class="lf-kep"></span>
-            <span class="lf-nev">Készülék</span>
-            <span class="lf-telj"><span><Ikon name="ho" />hűtés</span><span><Ikon name="nap" />fűtés</span></span>
-            <span class="lf-ossz">telepítve</span>
-          </div>
-          <div id="lista" role="radiogroup" aria-labelledby="l2">
-            {v.all.map((u) => (
-              <label class:list={['sor', { on: u.id === v.sel.id }]} data-id={u.id} hidden={!v.visibleIds.includes(u.id)}>
-                <input type="radio" name="keszulek" value={u.id} checked={u.id === v.sel.id} />
-                {u.img && (
-                  <span class="sor-kep"><img src={u.img} alt="" width="104" height="78" loading="lazy" decoding="async" onerror="this.parentNode.classList.add('hibas')" /></span>
-                )}
-                <span class="sor-nev">
-                  <span class="sor-cim">{u.name}</span>
-                  <span class="sor-al">{energy(u.en)}<span class="sor-megj"></span></span>
-                </span>
-                <span class="sor-telj">
-                  <span class="telj-ho"><Ikon name="ho" label="hűtés" />{kw(u.cool)}</span>
-                  <span class="telj-nap"><Ikon name="nap" label="fűtés" />{kw(u.heat)}</span>
-                </span>
-                <span class="sor-ossz">
-                  <span class="sor-ossz-cim">telepítve</span>
-                  <span class="sor-ossz-ar">{ft(u.total)}</span>
-                  <span class="sor-keszulek-ar">készülék {ft(u.price)}</span>
-                </span>
-              </label>
-            ))}
-          </div>
-          <label class="tobbi"><input type="checkbox" id="tobbi-meret" /><span>Mutassa a többi méretet is</span></label>
         </div>
       </section>
 
@@ -193,6 +208,10 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
               <div class="mezo"><label for="q-tel">Telefonszám</label><input id="q-tel" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" required /></div>
               <p class="hiba" role="alert" data-hiba="tel" data-szoveg="Írjon be egy telefonszámot, amelyen visszahívhatom."></p>
             </div>
+            <div>
+              <div class="mezo"><label for="q-hely">Település vagy kerület</label><input id="q-hely" name="Település" type="text" autocomplete="address-level2" required /></div>
+              <p class="hiba" role="alert" data-hiba="hely" data-szoveg="Írja be, hol lenne a munka."></p>
+            </div>
           </div>
           <label class="hozzajarulas">
             <input type="checkbox" name="Hozzájárulás" value="igen" required />
@@ -201,12 +220,12 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
           <p class="hiba" role="alert" data-hiba="ok" data-szoveg="A visszahíváshoz a hozzájárulására is szükség van."></p>
           <p class="hiba" role="alert" data-hiba="kuldes" data-szoveg={kuldesHiba}></p>
           <button type="submit" class="gomb">Visszahívást kérek</button>
-          <p class="urlap-alja">Az ajánlatkérés nem jár kötelezettséggel.</p>
+          <p class="urlap-alja">Hétköznap napközben hívom vissza, kötelezettség nélkül.</p>
         </form>
         <div class="kesz kesz-lap" role="status" data-kesz="ajanlat"></div>
         <template data-kesz-sablon="ajanlat">
           <div class="kesz-cim">Visszahívást kért.</div>
-          <p>Megkaptam az árajánlatot a nevével és a telefonszámával együtt. Hamarosan hívom, és egyeztetjük a felmérés időpontját.</p>
+          <p>Megkaptam az árajánlatot a nevével és a telefonszámával együtt. Hétköznap napközben hívom, és egyeztetjük a felmérés időpontját.</p>
         </template>
 
         <div class="lap-kivitelezo">
@@ -235,7 +254,7 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
     <h2 class="cim">Így jut el az ártól a kész klímáig</h2>
     <ol class="menet">
       <li><span class="menet-szam" aria-hidden="true">1</span><div><h3>Kiszámolja az árat</h3><p>Itt az oldalon, egy perc alatt. A számoláshoz nem kell megadnia semmilyen adatot.</p></div></li>
-      <li><span class="menet-szam" aria-hidden="true">2</span><div><h3>Visszahívom</h3><p>Egyeztetünk egy időpontot a helyszíni felmérésre.</p></div></li>
+      <li><span class="menet-szam" aria-hidden="true">2</span><div><h3>Visszahívom</h3><p>Hétköznap napközben hívom, és egyeztetünk egy időpontot a helyszíni felmérésre.</p></div></li>
       <li><span class="menet-szam" aria-hidden="true">3</span><div><h3>Felmérem a helyszínt</h3><p>Megnézem, hová kerülhet a két egység, és a végleges árat írásban rögzítem. {felmeres}</p></div></li>
       <li><span class="menet-szam" aria-hidden="true">4</span><div><h3>Felszerelem a klímát</h3><p>A felméréstől az üzembe helyezésig mindent én végzek, nem alvállalkozók.</p></div></li>
     </ol>
@@ -253,7 +272,7 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
       <div><dt>Jogosultság</dt><dd>F-gáz képesítés és villanyszerelői jogosultság</dd></div>
       <div><dt>Tapasztalat</dt><dd>5 év a szakmában, több mint 200 telepített klíma</dd></div>
       <div><dt>Garancia</dt><dd>Gyártói garancia a gépre, a munkára pedig szerelői garancia</dd></div>
-      <div><dt>Munkaterület</dt><dd>{business.serviceArea}</dd></div>
+      <div><dt>Munkaterület</dt><dd>{business.serviceArea}, azonos árakon</dd></div>
     </dl>
   </div>
 </section>
@@ -312,7 +331,19 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
     <div class="gyik">
       <details>
         <summary><span>Mit tartalmaz a {ft(pricing.install)}-os telepítési alapdíj?</span><span class="jel" aria-hidden="true">+</span></summary>
-        <p>A teljes szerelést és {pricing.includedPipe}&nbsp;méter csővezetéket. Ha a kültéri és a beltéri egység ennél messzebb kerül egymástól, minden további méter {ft(pricing.extraPipePerM)}.</p>
+        <p>A teljes szerelést, és ezek mind benne vannak:</p>
+        <ul>
+          {included(pricing).map((x) => <li>{x}</li>)}
+        </ul>
+        <p>Ha a kültéri és a beltéri egység {pricing.includedPipe}&nbsp;méternél messzebb kerül egymástól, minden további méter {ft(pricing.extraPipePerM)}. 5&nbsp;kW-os készüléknél a telepítés {ft(pricing.installLarge)}-tal több.</p>
+      </details>
+      <details>
+        <summary><span>Már megvettem a klímát. Csak a szerelést is vállalja?</span><span class="jel" aria-hidden="true">+</span></summary>
+        <p>Igen, ugyanazon az áron: {ft(pricing.install)}, 5&nbsp;kW-os gépnél {ft(pricing.install + pricing.installLarge)}. A <a href="#units">kalkulátorban</a> pipálja ki, hogy már van klímája, és a többi tétellel együtt kiszámolja a végösszeget.</p>
+      </details>
+      <details>
+        <summary><span>Több helyiségbe is kérhetek klímát?</span><span class="jel" aria-hidden="true">+</span></summary>
+        <p>Igen. Szerelek több különálló gépet és multi split rendszert is, amelynél egy kültéri egységhez több beltéri tartozik. A kalkulátor egy géppel számol, ezért ilyenkor <a href="#contact" data-tema="Több helyiség, multi split">kérjen visszahívást</a>, és a felmérés után írásban adok árat.</p>
       </details>
       <details>
         <summary><span>Mitől térhet el a végleges ár a kalkulált ártól?</span><span class="jel" aria-hidden="true">+</span></summary>
@@ -338,11 +369,12 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
   <div class="wrap ket-hasab">
     <div class="kapcsolat">
       <h2 class="cim">Hívjon, vagy kérjen visszahívást</h2>
-      <p class="kapcsolat-szoveg">Telepítés, tisztítás, javítás vagy leszerelés: írja meg, miben segíthetek, és visszahívom.</p>
+      <p class="kapcsolat-szoveg">Szerelés, tisztítás, javítás vagy leszerelés: írja meg, miben segíthetek, és visszahívom.</p>
       <dl class="elerhetoseg">
         <div><dt>Telefon</dt><dd><a href={`tel:${business.phoneHref}`}>{tel}</a></dd></div>
         <div><dt>E-mail</dt><dd><a href={`mailto:${business.email}`}>{business.email}</a></dd></div>
-        <div><dt>Munkaterület</dt><dd>{business.serviceArea}</dd></div>
+        <div><dt>Munkaterület</dt><dd>{business.serviceArea}, azonos árakon</dd></div>
+        <div><dt>Visszahívás</dt><dd>Hétköznap napközben</dd></div>
       </dl>
     </div>
     <div class="kapcsolat-urlap">
@@ -360,10 +392,15 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
           <div class="mezo"><label for="k-tel">Telefonszám</label><input id="k-tel" name="Telefon" type="tel" autocomplete="tel" inputmode="tel" required /></div>
           <p class="hiba" role="alert" data-hiba="tel" data-szoveg="Írjon be egy telefonszámot, amelyen visszahívhatom."></p>
         </div>
+        <div>
+          <div class="mezo"><label for="k-hely">Település vagy kerület</label><input id="k-hely" name="Település" type="text" autocomplete="address-level2" required /></div>
+          <p class="hiba" role="alert" data-hiba="hely" data-szoveg="Írja be, hol lenne a munka."></p>
+        </div>
         <div class="mezo">
           <label for="k-tema">Miben segíthetek?</label>
           <select id="k-tema" name="Téma">
-            <option>Klímatelepítés</option>
+            <option>Klímaszerelés</option>
+            <option>Több helyiség, multi split</option>
             <option>Klímatisztítás</option>
             <option>Hibajavítás</option>
             <option>Klíma leszerelése</option>
@@ -382,11 +419,12 @@ const kuldesHiba = `A küldés most nem sikerült. Kérem, hívjon a ${tel} szá
         <p class="hiba" role="alert" data-hiba="ok" data-szoveg="A visszahíváshoz a hozzájárulására is szükség van."></p>
         <p class="hiba" role="alert" data-hiba="kuldes" data-szoveg={kuldesHiba}></p>
         <button type="submit" class="gomb">Visszahívást kérek</button>
+        <p class="urlap-alja">Hétköznap napközben hívom vissza.</p>
       </form>
       <div class="kesz" role="status" data-kesz="kapcsolat"></div>
       <template data-kesz-sablon="kapcsolat">
         <div class="kesz-cim">Visszahívást kért.</div>
-        <p>Megkaptam az üzenetét, hamarosan hívom a megadott számon.</p>
+        <p>Megkaptam az üzenetét. Hétköznap napközben hívom a megadott számon.</p>
       </template>
     </div>
   </div>

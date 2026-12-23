@@ -19,6 +19,7 @@ export const DEFAULT = {
   area: 25, use: 'cool', unitId: null, pipe: 3, concrete: false, dekor: false, dekorLen: 3,
   dripTray: false, alpine: false,
   band: 'all', allSizes: false,
+  own: false, ownLarge: false, // saját klíma: csak a szerelés kell; 5 kW-os-e a gép
 };
 
 /** Mekkora készülék való ekkora helyiséghez (kW-osztály). */
@@ -33,11 +34,17 @@ export function recoFor(area, sizing) {
 /** Melyik kW-osztályba esik egy készülék a hűtőteljesítménye alapján. */
 export const classOf = (cool) => (cool < 3 ? 2.5 : (cool < 4.5 ? 3.5 : 5));
 
-/** A készülékek ár szerint növekvő sorban, osztállyal és telepített árral. */
+/** Ennyivel több a telepítés az alapdíjnál, a készülék osztálya szerint. */
+export const sizeFee = (cls, pricing) => (cls >= 5 ? pricing.installLarge : 0);
+
+/** Mi van benne a telepítési alapdíjban. */
+export const included = (pricing) => [pricing.includedPipe + NB + 'm csővezeték', ...pricing.includes];
+
+/** A készülékek telepített ár szerint növekvő sorban, osztállyal. */
 export function prepared(units, pricing) {
   return units
-    .map((u) => ({ ...u, cls: classOf(u.cool), total: u.price + pricing.install }))
-    .sort((a, b) => a.price - b.price);
+    .map((u) => { const cls = classOf(u.cool); return { ...u, cls, total: u.price + pricing.install + sizeFee(cls, pricing) }; })
+    .sort((a, b) => a.total - b.total);
 }
 
 export function bandOf(total, limits) {
@@ -79,10 +86,12 @@ export function calc(state, { units, pricing, sizing }) {
   if (!sel || visible.indexOf(sel) < 0) sel = visible[0] || fitting[0] || all[0];
 
   const extraM = Math.max(0, s.pipe - pricing.includedPipe);
-  const lines = [
-    { label: sel.name, sub: 'készülék – hűtés ' + kw(sel.cool) + ', fűtés ' + kw(sel.heat), amount: sel.price },
-    { label: 'Telepítés', sub: 'teljes szerelés, ' + pricing.includedPipe + ' m csővezetékkel', amount: pricing.install },
-  ];
+  // Saját klímánál a készülék nem tétel, és a gép mérete az, amit a megrendelő megadott.
+  const bigFee = sizeFee(s.own ? (s.ownLarge ? 5 : 3.5) : sel.cls, pricing);
+  const lines = [];
+  if (!s.own) lines.push({ label: sel.name, sub: 'készülék – hűtés ' + kw(sel.cool) + ', fűtés ' + kw(sel.heat), amount: sel.price });
+  lines.push({ label: s.own ? 'Saját klíma felszerelése' : 'Telepítés', sub: included(pricing).join(', '), amount: pricing.install });
+  if (bigFee) lines.push({ label: '5' + NB + 'kW-os készülék felára', sub: 'a telepítési alapdíjon felül', amount: bigFee });
   if (extraM) lines.push({ label: 'További csővezeték', sub: extraM + ' m × ' + ft(pricing.extraPipePerM), amount: extraM * pricing.extraPipePerM });
   if (s.concrete) lines.push({ label: 'Betonszerkezet', sub: 'keményebb fúrás', amount: pricing.concrete });
   if (s.dekor) lines.push({ label: 'Dekorcsatorna', sub: s.dekorLen + ' m × ' + ft(pricing.dekorPerM), amount: s.dekorLen * pricing.dekorPerM });
@@ -90,7 +99,7 @@ export function calc(state, { units, pricing, sizing }) {
   if (s.alpine) lines.push({ label: 'Ipari alpinista felár', sub: 'munkavégzés megközelíthetetlen helyen', amount: pricing.alpine });
   const total = lines.reduce((sum, l) => sum + l.amount, 0);
 
-  const fitNote = sel.cls === reco ? ''
+  const fitNote = s.own || sel.cls === reco ? ''
     : (sel.cls < reco
       ? 'Ez a készülék kisebb, mint ami ehhez a helyiséghez kell.'
       : 'Ez a készülék nagyobb a szükségesnél: működik, de általában drágább.');
@@ -100,6 +109,7 @@ export function calc(state, { units, pricing, sizing }) {
 
   return {
     state: s, all, reco, counts, band, sel, lines, total, fitNote, extraM, rowNote,
+    power: s.own ? (s.ownLarge ? kwc(5) : kwc(3.5) + '-ig') : kwc(reco),
     visibleIds: visible.map((u) => u.id),
     listInfo: n + (s.allSizes ? ' készülék, a legolcsóbbal kezdve.' : ' készülék illik ehhez a helyiséghez, a legolcsóbbal kezdve.'),
     pipeNote: extraM
@@ -113,8 +123,9 @@ export function calc(state, { units, pricing, sizing }) {
 export function summary(v) {
   const s = v.state;
   const rows = v.lines.map((l) => '- ' + l.label + ' (' + l.sub + '): ' + ft(l.amount));
+  const room = 'Helyiség: ' + s.area + ' m², használat: ' + USE_LABEL[s.use].toLowerCase();
   return [
-    'Helyiség: ' + s.area + ' m², használat: ' + USE_LABEL[s.use].toLowerCase() + ', ajánlott teljesítmény: ' + kwc(v.reco),
+    ...(s.own ? ['CSAK SZERELÉS: a klíma már megvan, mérete ' + v.power, room] : [room + ', ajánlott teljesítmény: ' + kwc(v.reco)]),
     ...rows,
     'Összesen: ' + ft(v.total),
   ].join('\n').replace(/\u00a0/g, ' ');

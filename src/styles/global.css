@@ -36,8 +36,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=radio]:foc
 .fejlec-sor{display:flex;align-items:center;justify-content:space-between;gap:24px;min-height:76px}
 .fejlec-logo{display:flex;flex:none}
 .fejlec-logo img{display:block;height:46px;width:auto}
-.fejlec-nav{display:flex;align-items:center;gap:clamp(16px,2.4vw,34px);font-weight:600;font-size:17px}
-.fejlec-nav a{color:var(--tinta);text-decoration:none;padding:12px 0}
+.fejlec-nav{display:flex;align-items:center;gap:clamp(14px,3.4vw - 14px,34px);font-weight:600;font-size:17px}
+.fejlec-nav a{color:var(--tinta);text-decoration:none;padding:12px 0;white-space:nowrap}
 .fejlec-nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
 .fejlec-tel{display:inline-flex;align-items:center;gap:9px;flex:none;padding:9px 14px;border:1.5px solid var(--nyomat);border-radius:2px;color:var(--tinta);text-decoration:none;font-family:var(--cond);font-weight:700;font-size:22px;line-height:1.2;font-variant-numeric:tabular-nums}
 .fejlec-tel:hover{background:var(--hideg-h)}
@@ -119,6 +119,11 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=radio]:foc
 .valaszt input{width:20px;height:20px;margin:0;accent-color:var(--nyomat)}
 
 /* ------------------------------------------------------------ 2. lépés: készüléklista */
+.sajat-sor{display:flex;align-items:flex-start;gap:12px;padding:14px 20px;border-bottom:1px solid var(--vonal);cursor:pointer}
+.sajat-sor.on{background:var(--tint)}
+.sajat-sor input{width:22px;height:22px;margin:2px 0 0;flex:none;accent-color:var(--nyomat)}
+.sajat-sor > span{display:flex;flex-direction:column}
+.sajat-blokk{padding:16px 20px 20px}
 .keret-sor{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 20px;border-bottom:1px solid var(--vonal)}
 .keret-sor > span{font-weight:600}
 .chipek{display:flex;flex-wrap:wrap;gap:6px}
@@ -198,7 +203,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=radio]:foc
 .mezo-par{display:flex;flex-wrap:wrap;gap:8px}
 .mezo-par > div{flex:1 1 170px;min-width:0}
 .lap-urlap .gomb{margin-top:2px}
-.urlap-alja{margin:0;font-size:14.5px;line-height:1.4;color:var(--halk);text-align:center}
+.urlap-alja{margin:0;font-size:14.5px;line-height:1.4;color:var(--halk);text-align:center;text-wrap:balance}
 .kesz-lap{padding:16px 14px 18px;border-top:1px solid var(--vonal)}
 .kesz-lap .kesz-cim{font-size:24px}
 .kesz-lap p{font-size:16px;line-height:1.45}
@@ -271,6 +276,8 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=radio]:foc
 .gyik .jel{flex:none;font-family:var(--cond);font-weight:500;font-size:34px;line-height:1;color:var(--nyomat)}
 .gyik details[open] .jel{transform:rotate(45deg)}
 .gyik details p{margin:0;padding:0 0 18px;max-width:38em}
+.gyik details ul{margin:-10px 0 14px;padding-left:1.15em;max-width:38em}
+.gyik details li::marker{color:var(--nyomat)}
 
 .kapcsolat{flex:1 1 380px;min-width:0}
 .kapcsolat-szoveg{margin:16px 0 0;max-width:30em}
@@ -342,6 +349,17 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input[type=radio]:foc
   .sor-ossz-cim{display:block}
   .mobil-sav{display:flex}
   .mobil-sav.rejt{display:none}
+}
+/* a legkisebb telefonokon (320–359 képpont) is férjen ki a telefonszám a fejlécben */
+@media (max-width:359.98px){
+  .fejlec-logo img{height:30px}
+  .fejlec-tel .ikon{display:none}
+}
+/* fekvő táblagép, keskeny ablak: a menü és a telefonszám egy sorban marad */
+@media (min-width:900px) and (max-width:1023.98px){
+  .fejlec-logo img{height:38px}
+  .fejlec-nav{gap:14px;font-size:16px}
+  .fejlec-tel{min-height:44px;padding:8px 11px;font-size:19px}
 }
 /* ------------------------------------------------------------ széles képernyő: a lap a görgetéssel együtt marad */
 @media (min-width:900px){

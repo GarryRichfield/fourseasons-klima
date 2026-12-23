@@ -24,6 +24,8 @@ function initCalc() {
   const dripTray = $('#csepptalca');
   const alpine = $('#alpinista');
   const allSizes = $('#tobbi-meret');
+  const own = $('#sajat');
+  const ownSizes = $$('input[name="sajat-meret"]');
   const useRadios = $$('input[name="hasznalat"]');
   const unitRadios = $$('input[name="keszulek"]');
   const chips = $$('.chip');
@@ -49,6 +51,8 @@ function initCalc() {
     state.dripTray = dripTray.checked;
     state.alpine = alpine.checked;
     state.allSizes = allSizes.checked;
+    state.own = own.checked;
+    state.ownLarge = ownSizes.some((r) => r.checked && r.value === 'nagy');
     state.use = (useRadios.find((r) => r.checked) || {}).value || DEFAULT.use;
   }
 
@@ -92,7 +96,11 @@ function initCalc() {
     useRadios.forEach((r) => r.closest('.valaszt').classList.toggle('on', r.value === state.use));
     $('#futes-megj').hidden = state.use === 'cool';
 
-    // 2. Melyik készülék legyen?
+    // 2. Melyik készülék legyen? Ha a klíma már megvan, a lista helyett csak a gép mérete a kérdés.
+    own.closest('.sajat-sor').classList.toggle('on', state.own);
+    $('#sajat-blokk').hidden = !state.own;
+    $('#lista-blokk').hidden = state.own;
+    ownSizes.forEach((r) => r.closest('.valaszt').classList.toggle('on', r.checked));
     chips.forEach((b) => {
       const id = b.dataset.band;
       b.disabled = !v.counts[id];
@@ -121,7 +129,7 @@ function initCalc() {
     // Az árajánlat-lap
     $('#a-helyiseg').textContent = state.area + NB + 'm²';
     $('#a-hasznalat').textContent = USE_LABEL[state.use];
-    $('#a-telj').textContent = kwc(v.reco);
+    $('#a-telj').textContent = v.power;
     $('#tetelek').replaceChildren(...v.lines.map(lineEl));
     $('#vegosszeg').textContent = ft(v.total);
     $('#mobil-ar').textContent = ft(v.total);
@@ -140,6 +148,8 @@ function initCalc() {
   dripTray.addEventListener('change', () => set({ dripTray: dripTray.checked }));
   alpine.addEventListener('change', () => set({ alpine: alpine.checked }));
   allSizes.addEventListener('change', () => set({ allSizes: allSizes.checked }));
+  own.addEventListener('change', () => set({ own: own.checked }));
+  ownSizes.forEach((r) => r.addEventListener('change', () => { if (r.checked) set({ ownLarge: r.value === 'nagy' }); }));
   useRadios.forEach((r) => r.addEventListener('change', () => { if (r.checked) set({ use: r.value }); }));
   unitRadios.forEach((r) => r.addEventListener('change', () => { if (r.checked) set({ unitId: r.value }); }));
   chips.forEach((b) => b.addEventListener('click', () => set({ band: b.dataset.band })));
@@ -173,7 +183,7 @@ function initCalc() {
 function initForms() {
   const opened = Date.now();
 
-  // "Időpontot kérek tisztításra": a kapcsolati űrlapon előre kiválasztja a témát.
+  // Az ilyen hivatkozás (pl. "Időpontot kérek tisztításra") a kapcsolati űrlapon előre kiválasztja a témát.
   $$('a[data-tema]').forEach((a) => a.addEventListener('click', () => {
     const tema = $('#k-tema');
     if (tema) tema.value = a.dataset.tema;
@@ -184,6 +194,7 @@ function initForms() {
     const kind = form.dataset.urlap;
     const nev = form.elements['Név'];
     const tel = form.elements['Telefon'];
+    const hely = form.elements['Település'];
     const ok = form.elements['Hozzájárulás'];
     const button = $('button[type="submit"]', form);
     const label = button.textContent;
@@ -199,16 +210,17 @@ function initForms() {
       if (bad) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
     };
     const check = () => {
-      const bad = { nev: !nev.value.trim(), tel: !telOk(tel.value), ok: !ok.checked };
+      const bad = { nev: !nev.value.trim(), tel: !telOk(tel.value), hely: !hely.value.trim(), ok: !ok.checked };
       if (tried) {
-        show('nev', bad.nev); show('tel', bad.tel); show('ok', bad.ok);
-        mark(nev, bad.nev); mark(tel, bad.tel);
+        show('nev', bad.nev); show('tel', bad.tel); show('hely', bad.hely); show('ok', bad.ok);
+        mark(nev, bad.nev); mark(tel, bad.tel); mark(hely, bad.hely);
       }
       return bad;
     };
 
     nev.addEventListener('input', check);
     tel.addEventListener('input', check);
+    hely.addEventListener('input', check);
     ok.addEventListener('change', check);
 
     const done = () => {
@@ -222,8 +234,8 @@ function initForms() {
       tried = true;
       show('kuldes', false);
       const bad = check();
-      if (bad.nev || bad.tel || bad.ok) {
-        (bad.nev ? nev : bad.tel ? tel : ok).focus();
+      if (bad.nev || bad.tel || bad.hely || bad.ok) {
+        (bad.nev ? nev : bad.tel ? tel : bad.hely ? hely : ok).focus();
         return;
       }
       // Robotok ellen: a rejtett mezőt ember nem pipálja ki, és senki sem tölti ki az űrlapot két másodperc alatt.

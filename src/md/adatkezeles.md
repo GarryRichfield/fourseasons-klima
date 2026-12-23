@@ -1,6 +1,6 @@
 # Adatkezelési tájékoztató
 
-**Hatályos: 2026. [hónap] [nap]-tól**
+**Hatályos: 2026. június 21-től.** Utolsó módosítás: 2026. december 23.
 
 ## 1. Az adatkezelő
 
@@ -25,7 +25,8 @@ A weboldalon egy **kapcsolatfelvételi / ajánlatkérő űrlap** található. Ha
 |---|---|
 | Név | Megszólítás, az ajánlat és a kapcsolatfelvétel személyre szabása |
 | Telefonszám | Visszahívás, időpont- és felmérés-egyeztetés |
-| E-mail cím | Írásos válasz, ajánlat megküldése |
+| Település vagy kerület | A helyszíni felmérés megtervezése |
+| E-mail cím (ha e-mailben írsz) | Írásos válasz, ajánlat megküldése |
 | Üzenet / a kérés leírása (pl. helyiség mérete, kiválasztott klíma) | Az igény megértése, előzetes árajánlat összeállítása |
 
 Az adatokat **kizárólag a megkeresésed megválaszolására, előzetes árajánlat adására és a telepítési munka egyeztetésére** használjuk. Nem adjuk el, nem használjuk célzott reklámra, és nem továbbítjuk harmadik félnek a 4. pontban felsorolt, a működéshez szükséges szolgáltatókon kívül.
@@ -49,9 +50,11 @@ Ezek a szolgáltatók a saját adatvédelmi szabályzatuk szerint járnak el. Eg
 
 A weboldal **nem használ sütiket** marketing- vagy nyomon követési célból, és **nem készít személyazonosításra alkalmas profilt** rólad. A látogatottságot egy **cookie-mentes, anonim** statisztikai megoldással (Cloudflare Web Analytics) mérjük, amely összesített adatokat (pl. megtekintett oldalak száma) rögzít, és nem azonosít téged személy szerint. Emiatt az oldalon **nincs szükség sütibannerre**.
 
+A készülékek fotói a **ceklima.hu** webáruház szerveréről töltődnek be. Amikor a böngésződ letölti őket, ez a szerver is látja az IP-címedet.
+
 ## 6. Meddig őrizzük az adatokat?
 
-- Ha a megkeresés nem vezet megrendeléshez: az adatokat a kapcsolatfelvétel lezárását követően, legkésőbb a hozzájárulásod visszavonásakor töröljük (ajánlatkérések esetén legfeljebb [pl. 1 év] elteltével).
+- Ha a megkeresés nem vezet megrendeléshez: az adatokat a kapcsolatfelvétel lezárását követően, legkésőbb a hozzájárulásod visszavonásakor töröljük (ajánlatkérések esetén legfeljebb 1 év elteltével).
 - Ha a megkeresésből szerződés / megrendelés lesz: a vonatkozó számviteli és adójogszabályok által előírt ideig (jellemzően a számla kiállításától számított 8 évig) megőrizzük azokat az adatokat, amelyek megőrzésére jogszabály kötelez.
 
 ## 7. Az érintett (a te) jogaid
